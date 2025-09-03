@@ -638,6 +638,22 @@ files = [
 ]
 
 [[package]]
+name = "pybit"
+version = "5.11.0"
+description = "Python3 Bybit HTTP/WebSocket API Connector"
+optional = false
+python-versions = ">=3.6"
+groups = ["main"]
+files = [
+    {file = "pybit-5.11.0.tar.gz", hash = "sha256:1d55a6e0723c2374739bd98804dedfe36cd308a2a8cc7d2750916d6bcdb1c086"},
+]
+
+[package.dependencies]
+pycryptodome = "*"
+requests = "*"
+websocket-client = "*"
+
+[[package]]
 name = "pycryptodome"
 version = "3.23.0"
 description = "Cryptographic library for Python"
@@ -944,6 +960,23 @@ socks = ["pysocks (>=1.5.6,!=1.5.7,<2.0)"]
 zstd = ["zstandard (>=0.18.0)"]
 
 [[package]]
+name = "websocket-client"
+version = "1.8.0"
+description = "WebSocket client for Python with low level API options"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "websocket_client-1.8.0-py3-none-any.whl", hash = "sha256:17b44cc997f5c498e809b22cdf2d9c7a9e71c02c8cc2b6c56e7c2d1239bfa526"},
+    {file = "websocket_client-1.8.0.tar.gz", hash = "sha256:3239df9f44da632f96012472805d40a23281a991027ce11d2f45a6f24ac4c3da"},
+]
+
+[package.extras]
+docs = ["Sphinx (>=6.0)", "myst-parser (>=2.0.0)", "sphinx-rtd-theme (>=1.1.0)"]
+optional = ["python-socks", "wsaccel"]
+test = ["websockets"]
+
+[[package]]
 name = "websockets"
 version = "15.0.1"
 description = "An implementation of the WebSocket Protocol (RFC 6455 & 7692)"
@@ -1144,4 +1177,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "6e4d47066a7bf092a060ee4cb2326e0a1a75a754889f60ea6a7b154692281b59"
+content-hash = "7f8f5c1125614e0ac594dccf861b15940d72aa0f8b6a867ff1495fe543bd632a"

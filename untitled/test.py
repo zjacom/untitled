@@ -1,19 +1,17 @@
 import os
-from binance.client import Client
 from dotenv import load_dotenv
+from pybit.unified_trading import HTTP
 
-def get_specific_balance(api_key, api_secret, coin):
-    print("Hello")
-    """특정 코인 잔고 조회 함수"""
-    try:
-        client = Client(api_key, api_secret)
-        balance = client.get_asset_balance(asset=coin)
-        total = float(balance['free']) + float(balance['locked'])
-        print(f"{coin} 잔고: {total}")
-        return total
-    except Exception as e:
-        print(f"오류: {e}")
-        return 0
+def get_specific_balance(api_key, api_secret):
+    session = HTTP(
+        testnet=True,   # True면 Testnet 환경, False면 실거래소
+        api_key=api_key,
+        api_secret=api_secret
+    )
+
+    # 계정 잔고 조회 (USDT 지갑 예시)
+    balance = session.get_wallet_balance(accountType="UNIFIED")  
+    print(balance)
 
 # 사용 예시
 if __name__ == "__main__":
@@ -27,4 +25,4 @@ if __name__ == "__main__":
         print("API 키가 설정되지 않았습니다. .env 파일을 확인하세요.")
     else:
         # 특정 코인 잔고 조회
-        get_specific_balance(API_KEY, API_SECRET, "BTC")
+        get_specific_balance(API_KEY, API_SECRET)

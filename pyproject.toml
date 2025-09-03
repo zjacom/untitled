@@ -9,6 +9,7 @@ readme = "README.md"
 python = "^3.12"
 python-binance = "^1.0.19"
 python-dotenv = "^1.0.0"
+pybit = "^5.11.0"
 
 
 [build-system]
